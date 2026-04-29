@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moel Atelie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <h1>Moel Atelie</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#produk">Produk</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- BANNER -->
+<section class="banner">
+    <img src="coding mowl/Logo Moel Atelie.jpeg" class="logo-img">
+    <img src="coding mowl/Banner welcome.png" class="banner-img">
+</section>
+
+<!-- PRODUK -->
+<section id="produk" class="produk">
+
+<div class="card">
+<img src="coding mowl/Midnight Classy Bag.jpeg">
+<h3>Midnight Classy Bag</h3>
+<p>Rp 129.000</p>
+<button onclick="addToCart('Midnight Classy Bag', 129.000)">Tambah</button>
+<button class="buy">Beli</button>
+</div>
+
+<div class="card">
+<img src="coding mowl/Sunny Chic Bag.jpeg">
+<h3>Sunny Chic Bag</h3>
+<p>Rp 139.000</p>
+<button onclick="addToCart('Sunny Classy Bag', 139.000)">Tambah</button>
+<button class="buy">Beli</button>
+</div>
+
+<div class="card">
+<img src="coding mowl/Creme Belle Bag.jpeg">
+<h3>MAMIHLAPINATAPAI</h3>
+<p>Rp 135.000</p>
+<button onclick="addToCart('Creme Belle Bag', 135.000)">Tambah</button>
+<button class="buy">Beli</button>
+</div>
+
+<div class="card">
+<img src="coding mowl/Mocha Glow Bag.jpeg">
+<h3>Permission To Dance</h3>
+<p>Rp 135.000</p>
+<button onclick="addToCart('Mocha Glow Bag', 135.000)">Tambah</button>
+<button class="buy">Beli</button>
+</div>
+
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="tentang">
+<h2>Tentang Kami</h2>
+<p>Moel Atelie adalah platform fashion modern yang menyediakan koleksi tas wanita elegan, minimalis, dan stylish. Dengan kualitas terbaik serta harga yang terjangkau, untuk menunjang penampilan yang percaya diri dan berkelas di setiap kesempatan.</p>
+</section>
+
+<!-- KONTAK -->
+<footer id="kontak">
+<p>+62 882 2333 7140</p>
+<p>2026 MOEL ATELIE</p>
+</footer>
+
+<!-- CART -->
+<div class="cart-icon" onclick="toggleCart()">
+🛒 <span id="cart-count">0</span>
+</div>
+
+<div class="cart-box" id="cart-box">
+<h3>Keranjang</h3>
+<ul id="cart-items"></ul>
+<p>Total: $<span id="total">0</span></p>
+<button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- JS -->
+<script>
+let cart = [];
+
+function addToCart(name, price) {
+    cart.push({name, price});
+    updateCart();
+}
+
+function updateCart() {
+    let items = document.getElementById("cart-items");
+    let total = 0;
+    items.innerHTML = "";
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.innerText = item.name + " - $" + item.price;
+        items.appendChild(li);
+        total += item.price;
+    });
+
+    document.getElementById("total").innerText = total.toFixed(2);
+    document.getElementById("cart-count").innerText = cart.length;
+}
+
+function toggleCart() {
+    let box = document.getElementById("cart-box");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+function checkout() {
+    let message = "Halo saya ingin beli:%0A";
+    cart.forEach(item => {
+        message += "- " + item.name + "%0A";
+    });
+    window.open("https://wa.me/qr/4LOWMUZ62MWUK1" + message);
+}
+</script>
+
+</body>
+</html>
